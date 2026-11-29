@@ -27,7 +27,7 @@ Wordmark face: **Avenir Next Demi Bold**, lowercase, converted to outlines (no f
 | `social-preview-agent8.png` | 1280×640 | `keelinfra/agent8` → Settings → Social preview |
 | `social-preview-jenkins-extended-security.png` | 1280×640 | `keelinfra/jenkins-extended-security` → Settings → Social preview |
 | `social-preview-aix-runner.png` | 1280×640 | `keelinfra/aix-runner` → Settings → Social preview |
-| `social-preview-jenkins-upgrade-check.png` | 1280×640 | `keelinfra/jenkins-upgrade-check` → Settings → Social preview |
+| `social-preview-jenkins-upgrade.png` | 1280×640 | `keelinfra/jenkins-upgrade` → Settings → Social preview |
 | `social-preview-release-ledger.png` | 1280×640 | `keelinfra/release-ledger` → Settings → Social preview |
 | `social-preview-release-integrity.png` | 1280×640 | `keelinfra/release-integrity` → Settings → Social preview |
 | `banner-x.png` | 1500×500 | X / Twitter profile header |
@@ -55,7 +55,7 @@ The heroes and project cards in the org profile and the repository READMEs are S
 |---|---|
 | `readme/profile-hero-{light,dark}.svg` | top of `profile/README.md` |
 | `readme/card-<repo>-{light,dark}.svg` | project cards in `profile/README.md` |
-| `<repo>/.github/readme/hero-{light,dark}.svg` | top of agent8, jenkins-extended-security and jenkins-upgrade-check READMEs |
+| `<repo>/.github/readme/hero-{light,dark}.svg` | top of agent8, jenkins-extended-security and jenkins-upgrade READMEs |
 
 The facts in them (current LTS, latest 2.541.x release, CVE count, matrix) are constants at the top of the script, and the matrix strip is drawn from `matrix.json`. After a release or a new matrix, update them and run, with the repositories cloned side by side:
 

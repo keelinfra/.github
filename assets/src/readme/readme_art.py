@@ -16,7 +16,7 @@ with the keelinfra repositories cloned side by side under --repos. It writes
     .github/assets/readme/              org profile hero and project cards
     agent8/.github/readme/              Agent8 hero
     jenkins-extended-security/.github/readme/
-    jenkins-upgrade-check/.github/readme/   (strip drawn from matrix.json)
+    jenkins-upgrade/.github/readme/         (strip drawn from matrix.json)
     aix-runner/.github/readme/
     jenkins-bench/.github/readme/
 """
@@ -41,7 +41,7 @@ JES_RELEASE = "2.541.3-k4"          # latest jenkins-extended-security release
 JES_RELEASE_DOTS = 3                # releases on the line so far: k2, k3, k4
 JES_CVES = 41                       # core/Remoting/Stapler CVEs in COVERAGE.md
 JES_ADVISORY = "2026-10-28"         # newest advisory covered
-MATRIX_URL = ("https://raw.githubusercontent.com/keelinfra/jenkins-upgrade-check/"
+MATRIX_URL = ("https://raw.githubusercontent.com/keelinfra/jenkins-upgrade/"
               f"matrix/{UPSTREAM_LTS}/matrix.json")
 MATRIX_STARTS = 328                 # Jenkins starts in that matrix run
 AIX_RUNNER = "v19.5.1"              # latest aix-runner release (= upstream gitlab-runner tag)
@@ -587,13 +587,13 @@ def hero_upgrade(theme, m):
             lx += 21 + width(label, 16) + 22
         return o
     body = hero(theme, "u", f"jenkins upgrades · 2.60.3 → {m['to']}",
-                ["Jenkins", "upgrade check"],
+                ["Jenkins", "upgrade"],
                 [f"Every LTS line since 2.60.3, upgraded to {m['to']}",
                  "in a rehearsal: what broke, and the stops",
                  "that work. Then rehearse your own controller."],
                 [(f"Matrix for {m['to']}", "ok"), (f"{MATRIX_STARTS} Jenkins starts", None)],
                 diagram)
-    return svg(1280, 520, "Jenkins upgrade check",
+    return svg(1280, 520, "jenkins-upgrade",
                f"One bar per Jenkins LTS line from {rows[0]['from']} to {rows[-1]['from']}, upgraded to {m['to']} "
                f"with the 300 most installed plugins. Replacing only the core, Jenkins does not start from {no} "
                f"lines and starts with plugins failing from {part}; {share:.1f}% of reporting controllers are on "
@@ -764,9 +764,9 @@ CARDS = {
         checks=["The old host keeps its Java, stays an ordinary node",
                 "Tested in CI on Linux, including RHEL/CentOS 6",
                 "A release for each Jenkins version, one install script"]),
-    "jenkins-upgrade-check": dict(
+    "jenkins-upgrade": dict(
         icon="grid", title="Jenkins upgrade matrix",
-        repo="keelinfra/jenkins-upgrade-check · Apache-2.0",
+        repo="keelinfra/jenkins-upgrade · Apache-2.0",
         chips=[("Published", "ok"), (f"{MATRIX_STARTS} Jenkins starts", None)],
         pitch=[f"Which Jenkins LTS lines can go straight to {UPSTREAM_LTS},",
                "and which need to stop on the way."],
@@ -832,7 +832,7 @@ def main():
     latest = os.path.join(a.repos, "release-integrity", "results", "latest.json")
     integrity = json.load(open(latest)) if os.path.exists(latest) else None
     for repo, fn in (("agent8", hero_agent8), ("jenkins-extended-security", hero_jes),
-                     ("jenkins-upgrade-check", lambda th: hero_upgrade(th, m)),
+                     ("jenkins-upgrade", lambda th: hero_upgrade(th, m)),
                      ("aix-runner", hero_aix), ("jenkins-bench", hero_bench),
                      ("release-ledger", hero_ledger),
                      ("release-integrity", lambda th: hero_integrity(th, integrity))):
